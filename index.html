@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TrueTrip</title>
+<meta name="description" content="Flight search that ranks destinations by the true total cost of the trip: flight, bags, transfers, stay, food and entry costs.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="cloud" style="left:-8%;top:8%;width:420px;height:200px" aria-hidden="true"></div>
+  <div class="cloud" style="left:38%;top:34%;width:520px;height:220px" aria-hidden="true"></div>
+  <div class="cloud" style="right:6%;bottom:8%;width:560px;height:240px" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <nav class="nav" aria-label="Main"><a class="logo" href="#search" aria-label="TrueTrip home"><img src="assets/logo.png" alt="TrueTrip" width="120" height="46"></a><div class="navlinks" role="tablist" id="tabs"></div></nav>
+    <div class="hero-grid"><div class="hero-copy"><h1>The real cost<br>of every trip.</h1><p>Flights, transfers, stays and daily costs, added up into one honest number.</p></div>
+    <svg class="plane" viewBox="0 0 700 300" role="img" aria-label="Illustration of an airliner climbing through the clouds">
+      <defs>
+        <linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F1F5FA"/><stop offset="1" stop-color="#B9C7DA"/></linearGradient>
+        <linearGradient id="pw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EDF6"/><stop offset="1" stop-color="#9FB2CC"/></linearGradient>
+        <linearGradient id="pt" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g transform="rotate(-6 360 150)">
+                <path d="M352 120 L318 62 L372 58 L430 116 Z" fill="#C9D6E8"/>
+        <path d="M128 118 L92 40 L146 40 L196 116 Z" fill="#12263B"/>
+        <path d="M98 58 L142 58 L148 72 L103 72 Z" fill="#FFC21A"/>
+        <path d="M126 150 L66 186 L106 188 L180 152 Z" fill="#C3D0E2"/>
+        <path d="M54 134 C52 120 86 114 140 112 L520 110 C578 110 618 124 640 142 C618 158 578 168 520 168 L140 168 C86 168 56 152 54 134 Z" fill="url(#pf)"/>
+        <path d="M60 146 C80 150 120 152 150 152 L560 152 C600 150 625 146 640 142 C618 158 578 168 520 168 L140 168 C90 168 62 158 60 146 Z" fill="#9FB2CC" opacity=".35"/>
+        <path d="M72 150 L610 148" stroke="#1650D8" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+        <path d="M566 126 L604 128 C616 131 624 136 628 141 L574 139 Z" fill="#14233A"/>
+        <g fill="#6B84A6"><circle cx="150" cy="128" r="3.6"/><circle cx="173" cy="128" r="3.6"/><circle cx="196" cy="128" r="3.6"/><circle cx="219" cy="128" r="3.6"/><circle cx="242" cy="128" r="3.6"/><circle cx="265" cy="128" r="3.6"/><circle cx="288" cy="128" r="3.6"/><circle cx="311" cy="128" r="3.6"/><circle cx="334" cy="128" r="3.6"/><circle cx="357" cy="128" r="3.6"/><circle cx="380" cy="128" r="3.6"/><circle cx="403" cy="128" r="3.6"/><circle cx="426" cy="128" r="3.6"/><circle cx="449" cy="128" r="3.6"/><circle cx="472" cy="128" r="3.6"/><circle cx="495" cy="128" r="3.6"/><circle cx="518" cy="128" r="3.6"/></g>
+        <path d="M338 156 L252 232 L312 236 L452 160 Z" fill="url(#pw)"/>
+        <path d="M338 156 L452 160 L446 164 L336 162 Z" fill="#fff" opacity=".6"/>
+        <rect x="352" y="182" width="86" height="34" rx="17" fill="#E4EBF4"/><rect x="352" y="182" width="86" height="34" rx="17" fill="none" stroke="#9FB2CC" stroke-width="1.5"/>
+        <ellipse cx="430" cy="199" rx="9" ry="14" fill="#14233A"/>
+      </g>
+    </svg></div>
+    <div class="controls" id="controls"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="notice"><b>Sample data.</b> Fares, prices and safety scores are illustrative seed values so the cost engine can be explored. Live providers plug in behind the same fare and cost functions. Always confirm visa rules and prices with official sources before booking.</div>
+  <main id="view"></main>
+  <footer>Cost engine: True Total = flight + bags + origin ground + cross-airport transfer + airport transit + stay + food and local transit + entry costs + risk. Self-transfer routes are rejected when the layover is shorter than the required buffer.</footer>
+</div>
+
+<div id="overlay" hidden><div class="scrim" id="scrim"></div><aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Destination intelligence"></aside></div>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

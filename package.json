@@ -1,0 +1,13 @@
+{
+  "name": "truetrip",
+  "version": "0.1.0",
+  "description": "Flight discovery that ranks destinations by the true total cost of the trip.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "build": "node scripts/build-single-file.js"
+  },
+  "engines": { "node": ">=18" }
+}
